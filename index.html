@@ -81,13 +81,57 @@
     .btn.primary:hover{transform:translateY(-1px)}
     .btn.secondary{background:rgba(255,255,255,.8);border:1px solid var(--line)}
 
-    .video-shell{
-      margin:46px auto 0;max-width:1040px;padding:14px;border-radius:34px;
-      background:linear-gradient(145deg,rgba(255,255,255,.95),rgba(236,241,245,.92));
-      border:1px solid rgba(11,15,20,.08);box-shadow:var(--shadow)
-    }
-    video{display:block;width:100%;border-radius:23px;background:#000;aspect-ratio:16/9}
-    .caption{font-size:13px;color:#6a7782;margin-top:11px;padding:0 8px 3px;text-align:left}
+/* ABI cinematic virtual patients and four trial cohorts */
+.hero-cinematic{margin:44px auto 0;display:grid;grid-template-columns:1.1fr 64px 1fr;gap:18px;align-items:stretch}
+.visual-card{position:relative;overflow:hidden;border-radius:34px;background:linear-gradient(145deg,rgba(255,255,255,.96),rgba(237,242,246,.92));border:1px solid rgba(11,15,20,.08);box-shadow:var(--shadow);padding:28px;text-align:left;min-height:400px}
+.visual-kicker{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#6a8796;margin-bottom:10px}
+.visual-title{font-size:36px;line-height:1.02;letter-spacing:-.04em;margin:0 0 10px}
+.visual-copy{font-size:17px;line-height:1.5;color:#5d6a76;max-width:540px;margin:0}
+.transition-pill{display:flex;align-items:center;justify-content:center;border-radius:999px;background:rgba(255,255,255,.72);border:1px solid rgba(11,15,20,.08);color:#5b6874;font-weight:700;letter-spacing:-.02em;box-shadow:0 8px 30px rgba(30,50,70,.06);padding:16px 10px;min-height:78px;align-self:center}
+.transition-pill span{display:block;text-align:center;font-size:15px;line-height:1.2}
+.scan-stage{margin-top:24px;display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:end}
+.figure-shell{position:relative;height:240px;border-radius:24px;border:1px solid rgba(63,87,106,.10);background:radial-gradient(circle at 50% 18%,rgba(123,199,255,.18),transparent 25%),linear-gradient(180deg,rgba(248,250,251,.96),rgba(240,244,247,.92));overflow:hidden;display:flex;align-items:flex-end;justify-content:center;padding-bottom:20px}
+.figure-shell::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(to bottom,transparent 0px,transparent 9px,rgba(64,217,123,.18) 10px,rgba(64,217,123,.18) 11px);transform:translateY(-100%);animation:scan 3.6s ease-in-out infinite;pointer-events:none;z-index:3}
+.figure-label{position:absolute;top:14px;left:14px;padding:6px 10px;border-radius:999px;font-size:12px;font-weight:700;background:rgba(255,255,255,.86);border:1px solid rgba(11,15,20,.08);color:#5a6874;z-index:4}
+.figure{position:relative;width:96px;height:200px;filter:drop-shadow(0 12px 26px rgba(14,34,30,.12))}
+.figure .head{position:absolute;top:0;left:50%;transform:translateX(-50%);width:42px;height:42px;border-radius:50%}
+.figure .torso{position:absolute;top:38px;left:50%;transform:translateX(-50%);width:54px;height:76px;border-radius:24px 24px 18px 18px}
+.figure .arm{position:absolute;top:50px;width:14px;height:86px;border-radius:12px}
+.figure .arm.left{left:18px;transform:rotate(8deg)}
+.figure .arm.right{right:18px;transform:rotate(-8deg)}
+.figure .leg{position:absolute;bottom:0;width:18px;height:92px;border-radius:14px}
+.figure .leg.left{left:28px;transform:rotate(3deg)}
+.figure .leg.right{right:28px;transform:rotate(-3deg)}
+.figure .organ{position:absolute;border-radius:50%;filter:drop-shadow(0 0 10px rgba(255,196,0,.30));opacity:.95;z-index:2}
+.figure .organ.brain{top:12px;left:50%;transform:translateX(-50%);width:14px;height:14px;background:#ffd65a}
+.figure .organ.heart{top:74px;left:50%;transform:translateX(-50%);width:16px;height:16px;background:#ff7c72}
+.figure .organ.liver{top:98px;left:57%;width:17px;height:13px;background:#ff9f52}
+.figure .organ.gut{top:110px;left:50%;transform:translateX(-50%);width:18px;height:18px;background:#d6ff68}
+.figure .organ.pelvis{top:136px;left:50%;transform:translateX(-50%);width:16px;height:16px;background:#5bd0ff}
+.figure.raster .head,.figure.raster .torso,.figure.raster .arm,.figure.raster .leg{background:linear-gradient(180deg,#8ad9ff,#4fb0ff 55%,#36d690 100%);box-shadow:inset 0 0 0 2px rgba(255,255,255,.45)}
+.figure.matrix .head,.figure.matrix .torso,.figure.matrix .arm,.figure.matrix .leg{background:linear-gradient(180deg,#93ffb5 0%,#42d675 54%,#22a85a 100%);box-shadow:inset 0 0 0 2px rgba(225,255,233,.45),0 0 0 1px rgba(64,217,123,.2)}
+.figure.matrix::after{content:"";position:absolute;inset:4px 14px 10px;background:linear-gradient(90deg,rgba(255,255,255,.12) 1px,transparent 1px),linear-gradient(rgba(255,255,255,.12) 1px,transparent 1px);background-size:12px 12px;opacity:.35;pointer-events:none;border-radius:30px}
+.scan-note{margin-top:16px;display:flex;gap:8px;flex-wrap:wrap;color:#62707c;font-size:14px;font-weight:700}
+.scan-note span{padding:8px 12px;border-radius:999px;background:rgba(255,255,255,.8);border:1px solid rgba(11,15,20,.08)}
+.cohorts-frame{margin-top:22px}
+.cohort-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.cohort-card{border-radius:22px;padding:18px 16px 14px;border:1px solid rgba(11,15,20,.08);background:rgba(255,255,255,.86);box-shadow:0 14px 32px rgba(22,35,48,.05);animation:cohortIn 1s ease both}
+.cohort-card:nth-child(2){animation-delay:.12s}
+.cohort-card:nth-child(3){animation-delay:.24s}
+.cohort-card:nth-child(4){animation-delay:.36s}
+.cohort-card h4{margin:0 0 8px;font-size:20px;letter-spacing:-.03em;color:var(--ink)}
+.cohort-card p{margin:0 0 12px;font-size:14px;line-height:1.45;color:#62707c}
+.patient-row{display:grid;grid-template-columns:repeat(6,1fr);gap:7px}
+.patient{width:100%;aspect-ratio:1/1;border-radius:50%;position:relative;background:rgba(47,107,255,.10)}
+.patient::before{content:"";position:absolute;top:22%;left:50%;transform:translateX(-50%);width:28%;height:28%;border-radius:50%;background:currentColor;opacity:.92}
+.patient::after{content:"";position:absolute;bottom:18%;left:50%;transform:translateX(-50%);width:40%;height:28%;border-radius:16px 16px 10px 10px;background:currentColor;opacity:.92}
+.cohort-card.tki{color:#3f8dd8}.cohort-card.lm{color:#52b39d}.cohort-card.combo{color:#9b73e8}.cohort-card.seq{color:#ff8a6b}
+.cohort-meta{margin-top:10px;font-size:12px;color:#7a8792;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+@keyframes scan{0%{transform:translateY(-100%)}20%{transform:translateY(-20%)}55%{transform:translateY(15%)}80%,100%{transform:translateY(100%)}}
+@keyframes cohortIn{from{opacity:0;transform:translateY(16px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:1020px){.hero-cinematic{grid-template-columns:1fr;gap:16px}.transition-pill{min-height:auto;padding:12px 18px}.transition-pill span{display:flex;align-items:center;justify-content:center;gap:8px}.transition-pill span::before{content:"→";font-size:18px}}
+@media(max-width:800px){.cohort-grid{grid-template-columns:1fr}.scan-stage{grid-template-columns:1fr}.visual-card{padding:22px}.visual-title{font-size:30px}}
+
 
     section{padding:78px 0}
     .section-label{font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#64808e;margin-bottom:14px}
@@ -154,7 +198,6 @@
         <a href="#bottleneck">The Bottleneck</a>
         <a href="#decisions">Clinical AI</a>
         <a href="#suite">The Stack</a>
-        <a href="#pitch">1-Minute Pitch</a>
       </div>
     </div>
   </nav>
@@ -165,17 +208,31 @@
         <div class="eyebrow"><span class="dot"></span> Clinical AI for the rate-limiting step in drug development</div>
         <h1><span class="gradient-text">Optimize Before You Randomize.</span><br>The AI boom accelerated Discovery AI. Clinical AI accelerates what comes next.</h1>
         <p class="hero-sub">The AI boom has driven an explosion in <strong>Discovery AI</strong> — generating more targets, molecules, and hypotheses than ever. But randomized clinical trials remain <strong>slow, expensive, and consequential</strong>. <strong>ABI Intelligence V28 brings Clinical AI to this rate-limiting step</strong>, helping biopharma develop and test programs better, faster, and more cost-effectively before capital is committed to the RCT.</p>
-        <div class="hero-actions">
-          <a class="btn primary" href="#video">Watch the 1-minute pitch</a>
-          <a class="btn secondary" href="#suite">Explore the suite</a>
-        </div>
+        <div class="hero-actions"><a class="btn primary" href="#suite">Explore the suite</a></div>
 
-        <div id="video" class="video-shell">
-          <video controls playsinline preload="metadata" poster="">
-            <source src="ABI_1min_video.mp4" type="video/mp4" />
-            Your browser does not support embedded video.
-          </video>
-          <div class="caption">ABI Intelligence V28 — Clinical AI for Drug Development</div>
+        <div class="hero-cinematic" aria-label="Digital patients and virtual cohort showcase">
+          <div class="visual-card">
+            <div class="visual-kicker">Digital patients for virtual clinical trials</div>
+            <h3 class="visual-title">Raster scan two humans into matrixed digital copies</h3>
+            <p class="visual-copy">Inspired by the YZi Labs pitch deck: a male and female digital patient are scanned, converted into matrix-like humanoids, and prepared for virtual testing before the clinical trial begins.</p>
+            <div class="scan-stage">
+              <div class="figure-shell"><div class="figure-label">Virtual patients</div><div class="figure raster" aria-hidden="true"><div class="head"></div><div class="torso"></div><div class="arm left"></div><div class="arm right"></div><div class="leg left"></div><div class="leg right"></div><div class="organ brain"></div><div class="organ heart"></div><div class="organ liver"></div><div class="organ gut"></div><div class="organ pelvis"></div></div></div>
+              <div class="figure-shell"><div class="figure-label">Digital copies</div><div class="figure matrix" aria-hidden="true"><div class="head"></div><div class="torso"></div><div class="arm left"></div><div class="arm right"></div><div class="leg left"></div><div class="leg right"></div><div class="organ brain"></div><div class="organ heart"></div><div class="organ liver"></div><div class="organ gut"></div><div class="organ pelvis"></div></div></div>
+            </div>
+            <div class="scan-note"><span>Raster scan</span><span>Matrix humanoids</span><span>Test new medicine in virtual patients</span></div>
+          </div>
+          <div class="transition-pill"><span>Transition to 4 virtual clinical trial cohorts</span></div>
+          <div class="visual-card">
+            <div class="visual-kicker">Virtual trial cohorts</div>
+            <h3 class="visual-title">Simulate four development strategies before the RCT</h3>
+            <p class="visual-copy">Run parallel in-silico cohorts across TKI, large molecule, combination, and sequencing strategies to compare response patterns, toxicity tradeoffs, and development choices upstream.</p>
+            <div class="cohorts-frame"><div class="cohort-grid">
+              <div class="cohort-card tki"><h4>TKI</h4><p>Small-molecule targeted cohort with virtual patients.</p><div class="patient-row"><div class="patient"></div><div class="patient"></div><div class="patient"></div><div class="patient"></div><div class="patient"></div><div class="patient"></div></div><div class="cohort-meta">Regimen A</div></div>
+              <div class="cohort-card lm"><h4>Large molecule</h4><p>Biologic cohort for antibody or protein-based therapy.</p><div class="patient-row"><div class="patient"></div><div class="patient"></div><div class="patient"></div><div class="patient"></div><div class="patient"></div><div class="patient"></div></div><div class="cohort-meta">Regimen B</div></div>
+              <div class="cohort-card combo"><h4>Combination</h4><p>Virtual combination-therapy cohort to test synergy.</p><div class="patient-row"><div class="patient"></div><div class="patient"></div><div class="patient"></div><div class="patient"></div><div class="patient"></div><div class="patient"></div></div><div class="cohort-meta">Regimen C</div></div>
+              <div class="cohort-card seq"><h4>Sequencing</h4><p>Sequence and switch-strategy cohort before protocol lock.</p><div class="patient-row"><div class="patient"></div><div class="patient"></div><div class="patient"></div><div class="patient"></div><div class="patient"></div><div class="patient"></div></div><div class="cohort-meta">Regimen D</div></div>
+            </div></div>
+          </div>
         </div>
       </div>
     </section>
@@ -243,19 +300,6 @@
       </div>
     </section>
 
-    <section id="pitch">
-      <div class="wrap pitch">
-        <div class="section-label">The 60-second story</div>
-        <h2>Discovery AI finds possibilities. ABI Intelligence V28 brings Clinical AI to the decisions that determine which ones deserve a clinical trial.</h2>
-        <div class="pitch-grid">
-          <div class="quote"><small>PHIL</small><p>“Drug development is still fragmented. Translational medicine, quantitative pharmacology, biomarkers, clinical strategy, trial operations, safety, and medical affairs often live in separate systems — creating repeated handoffs and disconnected decisions.”</p></div>
-          <div class="quote"><small>JASON</small><p>“ABI Intelligence V28 brings those workflows together. Mechanistic QSP, PBPK, experimental medicine, virtual patients, and in-silico clinical development create a quantitative bridge from translational hypotheses to clinical decisions.”</p></div>
-          <div class="quote"><small>PHIL</small><p>“That intelligence extends into protocol and trial strategy, biomarkers, dose and population selection, operational scenarios, eligibility assessment, safety evaluation, and development planning.”</p></div>
-          <div class="quote"><small>JASON</small><p>“And ABI continues downstream into clinical operations, pharmacovigilance, and medical affairs acceleration. Instead of moving a program between disconnected tools and teams, ABI provides a continuous intelligence layer around the asset throughout development.”</p></div>
-        </div>
-        <div class="final-line">“The AI boom accelerated Discovery AI. ABI Intelligence V28 applies Clinical AI to make drug development trials better, faster, and more cost-effective.”</div>
-      </div>
-    </section>
   </main>
 
   <footer>
