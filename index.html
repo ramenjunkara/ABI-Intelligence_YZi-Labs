@@ -81,57 +81,19 @@
     .btn.primary:hover{transform:translateY(-1px)}
     .btn.secondary{background:rgba(255,255,255,.8);border:1px solid var(--line)}
 
-/* ABI cinematic virtual patients and four trial cohorts */
-.hero-cinematic{margin:44px auto 0;display:grid;grid-template-columns:1.1fr 64px 1fr;gap:18px;align-items:stretch}
-.visual-card{position:relative;overflow:hidden;border-radius:34px;background:linear-gradient(145deg,rgba(255,255,255,.96),rgba(237,242,246,.92));border:1px solid rgba(11,15,20,.08);box-shadow:var(--shadow);padding:28px;text-align:left;min-height:400px}
-.visual-kicker{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#6a8796;margin-bottom:10px}
-.visual-title{font-size:36px;line-height:1.02;letter-spacing:-.04em;margin:0 0 10px}
-.visual-copy{font-size:17px;line-height:1.5;color:#5d6a76;max-width:540px;margin:0}
-.transition-pill{display:flex;align-items:center;justify-content:center;border-radius:999px;background:rgba(255,255,255,.72);border:1px solid rgba(11,15,20,.08);color:#5b6874;font-weight:700;letter-spacing:-.02em;box-shadow:0 8px 30px rgba(30,50,70,.06);padding:16px 10px;min-height:78px;align-self:center}
-.transition-pill span{display:block;text-align:center;font-size:15px;line-height:1.2}
-.scan-stage{margin-top:24px;display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:end}
-.figure-shell{position:relative;height:240px;border-radius:24px;border:1px solid rgba(63,87,106,.10);background:radial-gradient(circle at 50% 18%,rgba(123,199,255,.18),transparent 25%),linear-gradient(180deg,rgba(248,250,251,.96),rgba(240,244,247,.92));overflow:hidden;display:flex;align-items:flex-end;justify-content:center;padding-bottom:20px}
-.figure-shell::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(to bottom,transparent 0px,transparent 9px,rgba(64,217,123,.18) 10px,rgba(64,217,123,.18) 11px);transform:translateY(-100%);animation:scan 3.6s ease-in-out infinite;pointer-events:none;z-index:3}
-.figure-label{position:absolute;top:14px;left:14px;padding:6px 10px;border-radius:999px;font-size:12px;font-weight:700;background:rgba(255,255,255,.86);border:1px solid rgba(11,15,20,.08);color:#5a6874;z-index:4}
-.figure{position:relative;width:96px;height:200px;filter:drop-shadow(0 12px 26px rgba(14,34,30,.12))}
-.figure .head{position:absolute;top:0;left:50%;transform:translateX(-50%);width:42px;height:42px;border-radius:50%}
-.figure .torso{position:absolute;top:38px;left:50%;transform:translateX(-50%);width:54px;height:76px;border-radius:24px 24px 18px 18px}
-.figure .arm{position:absolute;top:50px;width:14px;height:86px;border-radius:12px}
-.figure .arm.left{left:18px;transform:rotate(8deg)}
-.figure .arm.right{right:18px;transform:rotate(-8deg)}
-.figure .leg{position:absolute;bottom:0;width:18px;height:92px;border-radius:14px}
-.figure .leg.left{left:28px;transform:rotate(3deg)}
-.figure .leg.right{right:28px;transform:rotate(-3deg)}
-.figure .organ{position:absolute;border-radius:50%;filter:drop-shadow(0 0 10px rgba(255,196,0,.30));opacity:.95;z-index:2}
-.figure .organ.brain{top:12px;left:50%;transform:translateX(-50%);width:14px;height:14px;background:#ffd65a}
-.figure .organ.heart{top:74px;left:50%;transform:translateX(-50%);width:16px;height:16px;background:#ff7c72}
-.figure .organ.liver{top:98px;left:57%;width:17px;height:13px;background:#ff9f52}
-.figure .organ.gut{top:110px;left:50%;transform:translateX(-50%);width:18px;height:18px;background:#d6ff68}
-.figure .organ.pelvis{top:136px;left:50%;transform:translateX(-50%);width:16px;height:16px;background:#5bd0ff}
-.figure.raster .head,.figure.raster .torso,.figure.raster .arm,.figure.raster .leg{background:linear-gradient(180deg,#8ad9ff,#4fb0ff 55%,#36d690 100%);box-shadow:inset 0 0 0 2px rgba(255,255,255,.45)}
-.figure.matrix .head,.figure.matrix .torso,.figure.matrix .arm,.figure.matrix .leg{background:linear-gradient(180deg,#93ffb5 0%,#42d675 54%,#22a85a 100%);box-shadow:inset 0 0 0 2px rgba(225,255,233,.45),0 0 0 1px rgba(64,217,123,.2)}
-.figure.matrix::after{content:"";position:absolute;inset:4px 14px 10px;background:linear-gradient(90deg,rgba(255,255,255,.12) 1px,transparent 1px),linear-gradient(rgba(255,255,255,.12) 1px,transparent 1px);background-size:12px 12px;opacity:.35;pointer-events:none;border-radius:30px}
-.scan-note{margin-top:16px;display:flex;gap:8px;flex-wrap:wrap;color:#62707c;font-size:14px;font-weight:700}
-.scan-note span{padding:8px 12px;border-radius:999px;background:rgba(255,255,255,.8);border:1px solid rgba(11,15,20,.08)}
-.cohorts-frame{margin-top:22px}
-.cohort-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
-.cohort-card{border-radius:22px;padding:18px 16px 14px;border:1px solid rgba(11,15,20,.08);background:rgba(255,255,255,.86);box-shadow:0 14px 32px rgba(22,35,48,.05);animation:cohortIn 1s ease both}
-.cohort-card:nth-child(2){animation-delay:.12s}
-.cohort-card:nth-child(3){animation-delay:.24s}
-.cohort-card:nth-child(4){animation-delay:.36s}
-.cohort-card h4{margin:0 0 8px;font-size:20px;letter-spacing:-.03em;color:var(--ink)}
-.cohort-card p{margin:0 0 12px;font-size:14px;line-height:1.45;color:#62707c}
-.patient-row{display:grid;grid-template-columns:repeat(6,1fr);gap:7px}
-.patient{width:100%;aspect-ratio:1/1;border-radius:50%;position:relative;background:rgba(47,107,255,.10)}
-.patient::before{content:"";position:absolute;top:22%;left:50%;transform:translateX(-50%);width:28%;height:28%;border-radius:50%;background:currentColor;opacity:.92}
-.patient::after{content:"";position:absolute;bottom:18%;left:50%;transform:translateX(-50%);width:40%;height:28%;border-radius:16px 16px 10px 10px;background:currentColor;opacity:.92}
-.cohort-card.tki{color:#3f8dd8}.cohort-card.lm{color:#52b39d}.cohort-card.combo{color:#9b73e8}.cohort-card.seq{color:#ff8a6b}
-.cohort-meta{margin-top:10px;font-size:12px;color:#7a8792;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
-@keyframes scan{0%{transform:translateY(-100%)}20%{transform:translateY(-20%)}55%{transform:translateY(15%)}80%,100%{transform:translateY(100%)}}
-@keyframes cohortIn{from{opacity:0;transform:translateY(16px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
-@media(max-width:1020px){.hero-cinematic{grid-template-columns:1fr;gap:16px}.transition-pill{min-height:auto;padding:12px 18px}.transition-pill span{display:flex;align-items:center;justify-content:center;gap:8px}.transition-pill span::before{content:"→";font-size:18px}}
-@media(max-width:800px){.cohort-grid{grid-template-columns:1fr}.scan-stage{grid-template-columns:1fr}.visual-card{padding:22px}.visual-title{font-size:30px}}
 
+    /* Original ABI presentation slides, shown sequentially without redrawing */
+    .abi-showcase{margin:44px auto 0;width:100%;max-width:1180px}
+    .abi-scenes{position:relative;aspect-ratio:1740/866;overflow:hidden;border-radius:26px;border:1px solid rgba(11,15,20,.08);background:#f7f9fc;box-shadow:var(--shadow)}
+    .abi-scene{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;margin:0;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .75s ease,visibility .75s ease}
+    .abi-scene[data-visible="true"]{opacity:1;visibility:visible;pointer-events:auto}
+    .abi-scene img{display:block;width:100%;height:100%;object-fit:contain}
+    .abi-controls{display:flex;justify-content:center;align-items:center;gap:15px;padding:17px 0 0}
+    .abi-dot{appearance:none;width:12px;height:12px;border:0;border-radius:50%;background:#b4c4d0;cursor:pointer;padding:0;transition:transform .2s,background-color .2s}
+    .abi-dot[aria-current="true"]{background:#2F6BFF;transform:scale(1.16)}
+    .abi-play{appearance:none;border:1px solid rgba(11,15,20,.13);background:rgba(255,255,255,.85);color:#40566B;border-radius:999px;min-width:32px;height:32px;padding:4px 8px;font-size:13px;cursor:pointer;display:grid;place-items:center}
+    .abi-play:focus-visible,.abi-dot:focus-visible{outline:3px solid #2F6BFF;outline-offset:4px}
+    @media(prefers-reduced-motion:reduce){.abi-scene{transition:none}}
 
     section{padding:78px 0}
     .section-label{font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#64808e;margin-bottom:14px}
@@ -183,10 +145,7 @@
     @media (max-width:800px){
       .nav-links{display:none}
       .hero{padding-top:64px}
-      .pillars,.suite-grid,.pitch-grid{grid-template-columns:1fr}
-      .pitch{padding:30px 22px}
-      .video-shell{padding:8px;border-radius:24px}
-      video{border-radius:18px}
+      .pillars,.suite-grid{grid-template-columns:1fr}
     }
   </style>
 </head>
@@ -210,28 +169,19 @@
         <p class="hero-sub">The AI boom has driven an explosion in <strong>Discovery AI</strong> — generating more targets, molecules, and hypotheses than ever. But randomized clinical trials remain <strong>slow, expensive, and consequential</strong>. <strong>ABI Intelligence V28 brings Clinical AI to this rate-limiting step</strong>, helping biopharma develop and test programs better, faster, and more cost-effectively before capital is committed to the RCT.</p>
         <div class="hero-actions"><a class="btn primary" href="#suite">Explore the suite</a></div>
 
-        <div class="hero-cinematic" aria-label="Digital patients and virtual cohort showcase">
-          <div class="visual-card">
-            <div class="visual-kicker">Digital patients for virtual clinical trials</div>
-            <h3 class="visual-title">Raster scan two humans into matrixed digital copies</h3>
-            <p class="visual-copy">Inspired by the YZi Labs pitch deck: a male and female digital patient are scanned, converted into matrix-like humanoids, and prepared for virtual testing before the clinical trial begins.</p>
-            <div class="scan-stage">
-              <div class="figure-shell"><div class="figure-label">Virtual patients</div><div class="figure raster" aria-hidden="true"><div class="head"></div><div class="torso"></div><div class="arm left"></div><div class="arm right"></div><div class="leg left"></div><div class="leg right"></div><div class="organ brain"></div><div class="organ heart"></div><div class="organ liver"></div><div class="organ gut"></div><div class="organ pelvis"></div></div></div>
-              <div class="figure-shell"><div class="figure-label">Digital copies</div><div class="figure matrix" aria-hidden="true"><div class="head"></div><div class="torso"></div><div class="arm left"></div><div class="arm right"></div><div class="leg left"></div><div class="leg right"></div><div class="organ brain"></div><div class="organ heart"></div><div class="organ liver"></div><div class="organ gut"></div><div class="organ pelvis"></div></div></div>
-            </div>
-            <div class="scan-note"><span>Raster scan</span><span>Matrix humanoids</span><span>Test new medicine in virtual patients</span></div>
+        <div class="abi-showcase" id="abi-showcase" aria-label="Digital patients for virtual clinical trials">
+          <div class="abi-scenes">
+            <figure class="abi-scene" data-visible="true" aria-hidden="false">
+              <img src="assets/abi_digital_patients.webp" width="1740" height="866" alt="Digital patients for virtual clinical trials. Virtual patients — Digitized human cohorts. Digital copies — Clinical trials. Test new medicine in virtual patients." decoding="async" fetchpriority="high">
+            </figure>
+            <figure class="abi-scene" data-visible="false" aria-hidden="true">
+              <img src="assets/abi_virtual_cohorts.webp" width="1712" height="742" alt="1 Choose what to test. Virtual patients. Antibody. TKI. Combination. Sequence. Test new medicine in virtual patients." decoding="async" loading="eager">
+            </figure>
           </div>
-          <div class="transition-pill"><span>Transition to 4 virtual clinical trial cohorts</span></div>
-          <div class="visual-card">
-            <div class="visual-kicker">Virtual trial cohorts</div>
-            <h3 class="visual-title">Simulate four development strategies before the RCT</h3>
-            <p class="visual-copy">Run parallel in-silico cohorts across TKI, large molecule, combination, and sequencing strategies to compare response patterns, toxicity tradeoffs, and development choices upstream.</p>
-            <div class="cohorts-frame"><div class="cohort-grid">
-              <div class="cohort-card tki"><h4>TKI</h4><p>Small-molecule targeted cohort with virtual patients.</p><div class="patient-row"><div class="patient"></div><div class="patient"></div><div class="patient"></div><div class="patient"></div><div class="patient"></div><div class="patient"></div></div><div class="cohort-meta">Regimen A</div></div>
-              <div class="cohort-card lm"><h4>Large molecule</h4><p>Biologic cohort for antibody or protein-based therapy.</p><div class="patient-row"><div class="patient"></div><div class="patient"></div><div class="patient"></div><div class="patient"></div><div class="patient"></div><div class="patient"></div></div><div class="cohort-meta">Regimen B</div></div>
-              <div class="cohort-card combo"><h4>Combination</h4><p>Virtual combination-therapy cohort to test synergy.</p><div class="patient-row"><div class="patient"></div><div class="patient"></div><div class="patient"></div><div class="patient"></div><div class="patient"></div><div class="patient"></div></div><div class="cohort-meta">Regimen C</div></div>
-              <div class="cohort-card seq"><h4>Sequencing</h4><p>Sequence and switch-strategy cohort before protocol lock.</p><div class="patient-row"><div class="patient"></div><div class="patient"></div><div class="patient"></div><div class="patient"></div><div class="patient"></div><div class="patient"></div></div><div class="cohort-meta">Regimen D</div></div>
-            </div></div>
+          <div class="abi-controls" role="group" aria-label="Presentation controls">
+            <button class="abi-dot" type="button" data-scene="0" aria-label="Show digital patients" aria-current="true"></button>
+            <button class="abi-dot" type="button" data-scene="1" aria-label="Show four virtual cohorts" aria-current="false"></button>
+            <button class="abi-play" type="button" aria-label="Pause slideshow" aria-pressed="false">❚❚</button>
           </div>
         </div>
       </div>
@@ -308,5 +258,38 @@
       <div>Optimize Before You Randomize · Clinical AI for Drug Development</div>
     </div>
   </footer>
+
+  <script>
+    (() => {
+      const root = document.getElementById('abi-showcase');
+      if (!root) return;
+      const scenes = [...root.querySelectorAll('.abi-scene')];
+      const dots = [...root.querySelectorAll('.abi-dot')];
+      const button = root.querySelector('.abi-play');
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let current = 0, paused = reduceMotion, timer = null;
+      function show(index) {
+        current = (index + scenes.length) % scenes.length;
+        scenes.forEach((scene, i) => {
+          const visible = i === current;
+          scene.dataset.visible = String(visible);
+          scene.setAttribute('aria-hidden', String(!visible));
+        });
+        dots.forEach((dot, i) => dot.setAttribute('aria-current', String(i === current)));
+      }
+      function play() {
+        if (timer) window.clearInterval(timer);
+        timer = !paused && !document.hidden ? window.setInterval(() => show(current + 1), 7000) : null;
+        button.textContent = paused ? '▶' : '❚❚';
+        button.setAttribute('aria-pressed', String(paused));
+        button.setAttribute('aria-label', paused ? 'Play slideshow' : 'Pause slideshow');
+      }
+      dots.forEach(dot => dot.addEventListener('click', () => { show(Number(dot.dataset.scene)); play(); }));
+      button.addEventListener('click', () => { paused = !paused; play(); });
+      document.addEventListener('visibilitychange', play);
+      show(0);
+      play();
+    })();
+  </script>
 </body>
 </html>
