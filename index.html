@@ -133,7 +133,7 @@ h1{font-size:clamp(43px,6vw,75px);line-height:1.035;font-weight:790;letter-spaci
 .partner-box h2{max-width:800px}
 .partner-box p{font-size:17px;color:#dbf0f1;max-width:850px}
 .partner-pills{display:flex;flex-wrap:wrap;gap:10px;margin-top:27px}
-.partner-pills span{padding:10px 14px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.19);font-size:14px;font-weight:650}
+.partner-pills a{padding:10px 14px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.19);font-size:14px;font-weight:650}
 .partner-note{font-size:13px!important;margin-top:24px!important;color:#cbebea!important}
 footer{padding:0 0 46px;color:#728795;font-size:13px}
 .footer-inner{display:flex;justify-content:space-between;gap:20px;padding-top:25px;border-top:1px solid #dce8ef;flex-wrap:wrap}
@@ -303,7 +303,7 @@ h2{font-weight:740;letter-spacing:-.05em;}
 }
 .partner-box .kicker{color:#a5d0ff;}
 .partner-box p{color:#e1e1e7;}
-.partner-pills span{
+.partner-pills a{
   background:rgba(255,255,255,.075);
   border:1px solid rgba(255,255,255,.15);
 }
@@ -490,11 +490,18 @@ body{
   box-shadow:0 22px 54px rgba(58,68,150,.18);
 }
 .partner-box .kicker{color:#d3efff;}
-.partner-pills span{border-color:rgba(255,255,255,.25);}
+.partner-pills a{border-color:rgba(255,255,255,.25);}
 @media(prefers-reduced-motion:reduce){
   .btn.primary{transition:none;}
 }
 
+
+/* Partnership pills: accessible email links with clear interactive affordance */
+.partner-pills a{display:inline-flex;align-items:center;gap:9px;text-decoration:none;color:#fff;transition:background-color .18s ease,border-color .18s ease,transform .18s ease,box-shadow .18s ease}
+.partner-pills a::after{content:"↗";font-size:15px;font-weight:700;opacity:.85;line-height:1}
+.partner-pills a:hover{background:rgba(255,255,255,.23);border-color:rgba(255,255,255,.68);transform:translateY(-2px);box-shadow:0 8px 20px rgba(22,22,58,.13)}
+.partner-pills a:focus-visible{outline:3px solid #fff;outline-offset:4px}
+@media(prefers-reduced-motion:reduce){.partner-pills a{transition:none}}
 </style>
 </head>
 <body>
@@ -643,7 +650,11 @@ body{
       <div class="kicker">Pilot and research collaboration conversations</div>
       <h2>Have an asset and an upcoming clinical decision?</h2>
       <p>ABI is exploring biotech and device pilots and academic collaborations to evaluate clinical AI use cases. The goal: validate the workflow on real development questions before the next high-cost experiment.</p>
-      <div class="partner-pills"><span>Biotech &amp; device pilots</span><span>Research collaborations</span><span>Joint venture discussions</span></div>
+      <div class="partner-pills" aria-label="Contact ABI about partnerships">
+        <a href="mailto:ramenjunkara@gmail.com?subject=ABI%20Intelligence%20-%20Biotech%20%26%20Device%20Pilot%20Inquiry" aria-label="Email ABI about biotech and device pilots">Biotech &amp; Device Pilots</a>
+        <a href="mailto:ramenjunkara@gmail.com?subject=ABI%20Intelligence%20-%20Research%20Collaboration%20Inquiry" aria-label="Email ABI about research collaborations">Research Collaborations</a>
+        <a href="mailto:ramenjunkara@gmail.com?subject=ABI%20Intelligence%20-%20Joint%20Venture%20Discussion" aria-label="Email ABI about joint venture discussions">Joint Venture Discussions</a>
+      </div>
       <p class="partner-note">The November 2026 Demo Day deck describes a $4M target raise or JV formation to validate the platform and launch pilots.</p>
     </div>
   </section>
