@@ -140,6 +140,182 @@ footer{padding:0 0 46px;color:#728795;font-size:13px}
 @media(max-width:970px){.nav-links{gap:13px;font-size:12px}.hero-grid{grid-template-columns:1fr;gap:30px}.hero-graphic{max-width:620px}.workflow-grid{grid-template-columns:repeat(2,1fr)}.stage:nth-child(2)::after{display:none}.platform-grid{grid-template-columns:1fr 1fr}.people-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:650px){.wrap{width:calc(100% - 32px)}.nav-inner{min-height:68px}.nav-links{display:none}.hero{padding:63px 0 42px}.hero p{font-size:17px}.momentum{padding-bottom:70px}.momentum-wrap{padding:24px 20px}.metrics{grid-template-columns:1fr;gap:18px}.metric,.metric:first-child,.metric:last-child{padding:0;border:0}.metric strong{font-size:39px}.bottleneck{padding-bottom:70px}.bottleneck-panel{padding:31px 23px}.friction-grid,.decision-grid,.platform-grid,.people-grid{grid-template-columns:1fr}.decision,.showcase,.workflow,.platform,.people{padding-bottom:74px}.economic-line{gap:12px}.workflow-grid{grid-template-columns:1fr}.stage{min-height:unset}.stage::after{display:none!important}.people-panel{padding:30px 21px}.partner-box{padding:34px 25px}.partner{padding-bottom:55px}.abi-scenes{aspect-ratio:1.9}.abi-scene img{object-fit:contain}h2{font-size:35px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.abi-scene{transition:none}.btn{transition:none}}
+
+/* Apple-inspired visual refresh — restrained neutrals, graphite, system blue */
+:root{
+  --ink:#1d1d1f;
+  --deep:#1d1d1f;
+  --blue:#0071e3;
+  --azure:#eff6ff;
+  --teal:#168b94;
+  --sea:#f0f7f8;
+  --muted:#6e6e73;
+  --pale:#f5f5f7;
+  --white:#fff;
+  --border:#e5e5e7;
+  --shadow:0 12px 40px rgba(29,29,31,.045);
+  --radius:24px;
+}
+body{
+  background:linear-gradient(180deg,#fff 0%,#fbfbfd 44%,#fff 88%);
+  color:#1d1d1f;
+}
+nav{
+  background:rgba(255,255,255,.86);
+  border-bottom:1px solid rgba(29,29,31,.07);
+  backdrop-filter:saturate(160%) blur(22px);
+  -webkit-backdrop-filter:saturate(160%) blur(22px);
+}
+.logo{
+  background:#0071e3;
+  box-shadow:none;
+  border-radius:12px;
+  letter-spacing:-.05em;
+}
+.nav-links{color:#515154;}
+.nav-links a:hover,.nav-links a:focus-visible{color:#0071e3;}
+.nav-links a:last-child{background:#0071e3;color:#fff;}
+.nav-links a:last-child:hover{background:#0065ce;}
+.kicker{color:#0071e3;letter-spacing:.13em;}
+h1,h2,h3,h4{color:inherit;}
+h1{font-weight:770;letter-spacing:-.065em;}
+h2{font-weight:740;letter-spacing:-.05em;}
+.lead{color:#6e6e73;}
+.hero::before{
+  background:
+    radial-gradient(ellipse at 20% 0%,rgba(0,113,227,.075),transparent 52%),
+    radial-gradient(ellipse at 82% 28%,rgba(74,153,221,.045),transparent 55%);
+}
+.gradient{
+  background:linear-gradient(110deg,#0071e3 12%,#2586d8 75%);
+  -webkit-background-clip:text;
+  background-clip:text;
+}
+.hero p{color:#626268;}
+.btn.primary{
+  background:#0071e3;
+  color:#fff;
+  box-shadow:none;
+}
+.btn.primary:hover{background:#0065ce;}
+.btn.ghost{
+  background:#fff;
+  border:1px solid #dedee3;
+  color:#1d1d1f;
+}
+.btn.ghost:hover{background:#f5f5f7;}
+.hero-graphic{
+  background:rgba(255,255,255,.88);
+  border:1px solid #e7e7eb;
+  border-radius:28px;
+  box-shadow:var(--shadow);
+}
+.hero-graphic .eyebrow{color:#77777c;}
+.pipe-step{background:#f5f5f7;border-radius:16px;}
+.pipe-step:not(:last-child)::after{color:#8a8a90;}
+.pipe-step span{color:#6e6e73;}
+.pipe-step:nth-child(2){
+  background:#eff6ff;
+  border:1px solid #d9eafd;
+}
+.pipe-step:nth-child(2) b{color:#0065ca;}
+.pipe-step:last-child{background:#25252a;color:#fff;}
+.pipe-step:last-child span{color:#d5d5db;}
+.pipe-tag{background:#fff;color:#63636a;}
+.pipe-step:last-child .pipe-tag{background:rgba(255,255,255,.14);color:#f5f5f7;}
+.momentum-wrap{
+  background:#fff;
+  border:1px solid #e6e6eb;
+  box-shadow:var(--shadow);
+  border-radius:26px;
+}
+.momentum-intro{color:#626268;}
+.metric{border-right:1px solid #ebebee;}
+.metric strong{color:#0071e3;}
+.metric span{color:#6e6e73;}
+.note{color:#88888f;}
+.bottleneck-panel{
+  background:linear-gradient(135deg,#1d1d1f 0%,#292a31 100%);
+  border-radius:32px;
+  box-shadow:0 20px 54px rgba(25,25,30,.10);
+}
+.bottleneck-panel::after{
+  background:radial-gradient(circle,rgba(41,133,234,.12),transparent 68%);
+}
+.bottleneck-panel .kicker{color:#9bcaff;}
+.bottleneck-panel .sub{color:#d0d0d7;}
+.friction{
+  background:rgba(255,255,255,.055);
+  border:1px solid rgba(255,255,255,.11);
+}
+.friction .unit{color:#a3ceff;}
+.friction .definition{color:#e0e0e6;}
+.economic-line{border-top:1px solid rgba(255,255,255,.15);}
+.economic-line .money-icon{color:#8ac3ff;}
+.economic-line p{color:#e1e1e7;}
+.decision-card,.stage,.platform-card,.person{
+  background:#fff;
+  border:1px solid #e7e7eb;
+  box-shadow:0 6px 28px rgba(29,29,31,.025);
+  border-radius:23px;
+}
+.decision-card .id{
+  background:#edf5ff;
+  color:#0071e3;
+}
+.decision-card p,.stage p,.platform-card p,.person p{color:#6e6e73;}
+.decision-footer{
+  background:#f2f7fe;
+  border:1px solid #deebfa;
+  color:#255d99;
+}
+.abi-scenes{
+  background:#fff;
+  border:1px solid #e5e5e7;
+  border-radius:26px;
+  box-shadow:var(--shadow);
+}
+.abi-dot{background:#c7c7cc;}
+.abi-dot[aria-current="true"]{background:#0071e3;}
+.abi-play{
+  background:#fff;
+  border:1px solid #dedee3;
+  color:#0071e3;
+}
+.stage:not(:last-child)::after{color:#0071e3;background:#fbfbfd;}
+.stage .n{color:#0071e3;}
+.workflow-result{
+  background:#f2f7fe;
+  color:#285c92;
+}
+.workflow-result .tick{background:#0071e3;}
+.platform-card .bar{background:#0071e3;}
+.platform-card ul{color:#55555a;}
+.people-panel{
+  background:#f5f5f7;
+  border:1px solid #e7e7eb;
+  border-radius:27px;
+}
+.person .role{color:#0071e3;}
+.partner-box{
+  background:linear-gradient(128deg,#24252a,#353842);
+  border-radius:30px;
+}
+.partner-box .kicker{color:#a5d0ff;}
+.partner-box p{color:#e1e1e7;}
+.partner-pills span{
+  background:rgba(255,255,255,.075);
+  border:1px solid rgba(255,255,255,.15);
+}
+.partner-note{color:#cdced6!important;}
+footer{color:#88888e;}
+.footer-inner{border-top:1px solid #e7e7eb;}
+.abi-dot:focus-visible,.abi-play:focus-visible,
+.btn:focus-visible,a:focus-visible{
+  outline:3px solid rgba(0,113,227,.65);
+  outline-offset:3px;
+}
+
 </style>
 </head>
 <body>
