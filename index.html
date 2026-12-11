@@ -1,295 +1,310 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="ABI Intelligence V28 — Clinical AI for Drug Development. The AI boom accelerated Discovery AI; Clinical AI accelerates what comes next." />
-  <title>ABI Intelligence V28 | Clinical AI for Drug Development</title>
-  <style>
-    :root{
-      --ink:#334B62;
-      --graphite:#40566B;
-      --slate:#5F6B76;
-      --mist:#F5F7F8;
-      --white:#FFFFFF;
-      --pacific:#2F6BFF;
-      --sky:#7BC7FF;
-      --eucalyptus:#77B7A5;
-      --sand:#F1E9DD;
-      --sunset:#FF8A6B;
-      --line:rgba(11,15,20,.10);
-      --shadow:0 28px 80px rgba(20,28,38,.12);
-      --radius:28px;
-      --max:1180px;
-    }
-    *{box-sizing:border-box}
-    html{scroll-behavior:smooth}
-    body{
-      margin:0;
-      font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",Inter,"Helvetica Neue",Arial,sans-serif;
-      color:var(--ink);
-      background:
-        radial-gradient(circle at 10% 6%, rgba(123,199,255,.34), transparent 28%),
-        radial-gradient(circle at 91% 4%, rgba(255,138,107,.20), transparent 27%),
-        linear-gradient(180deg,#fbfcfd 0%,#f5f8fa 38%,#fff 100%);
-      -webkit-font-smoothing:antialiased;
-    }
-    a{color:inherit;text-decoration:none}
-    .wrap{width:min(var(--max),calc(100% - 40px));margin:auto}
-    nav{
-      position:sticky;top:0;z-index:20;
-      backdrop-filter:saturate(180%) blur(20px);
-      background:rgba(250,252,253,.78);
-      border-bottom:1px solid rgba(11,15,20,.06);
-    }
-    .nav-inner{height:68px;display:flex;align-items:center;justify-content:space-between;gap:22px}
-    .brand{display:flex;align-items:center;gap:12px;font-weight:700;letter-spacing:-.02em}
-    .mark{
-      width:34px;height:34px;border-radius:11px;
-      background:linear-gradient(135deg,var(--pacific),var(--sky) 48%,var(--eucalyptus));
-      box-shadow:0 8px 24px rgba(47,107,255,.22);
-      display:grid;place-items:center;color:#fff;font-size:14px;font-weight:800;
-    }
-    .nav-links{display:flex;gap:24px;color:#53606c;font-size:14px}
-    .nav-links a:hover{color:var(--ink)}
-
-    .hero{padding:92px 0 56px;text-align:center}
-    .eyebrow{
-      display:inline-flex;align-items:center;gap:9px;
-      padding:9px 14px;border-radius:999px;
-      background:rgba(255,255,255,.72);border:1px solid rgba(11,15,20,.08);
-      color:#51606e;font-size:13px;font-weight:650;
-      box-shadow:0 8px 30px rgba(30,50,70,.06)
-    }
-    .dot{width:8px;height:8px;border-radius:50%;background:var(--eucalyptus);box-shadow:0 0 0 5px rgba(119,183,165,.13)}
-    h1{
-      font-size:clamp(52px,8vw,96px);line-height:.95;letter-spacing:-.065em;
-      margin:28px auto 20px;max-width:1100px;font-weight:780;
-    }
-    .gradient-text{
-      background:linear-gradient(90deg,var(--pacific),#5486ff 36%,var(--eucalyptus) 68%,var(--sunset));
-      -webkit-background-clip:text;background-clip:text;color:transparent;
-    }
-    .hero-sub{
-      max-width:900px;margin:0 auto;color:#566370;
-      font-size:clamp(20px,2.5vw,30px);line-height:1.28;letter-spacing:-.025em;
-    }
-    .hero-sub strong{color:var(--ink);font-weight:700}
-    .hero-actions{margin-top:34px;display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
-    .btn{padding:13px 20px;border-radius:999px;font-size:15px;font-weight:700;transition:.2s ease}
-    .btn.primary{background:var(--ink);color:#fff;box-shadow:0 12px 28px rgba(11,15,20,.16)}
-    .btn.primary:hover{transform:translateY(-1px)}
-    .btn.secondary{background:rgba(255,255,255,.8);border:1px solid var(--line)}
-
-
-    /* Original ABI presentation slides, shown sequentially without redrawing */
-    .abi-showcase{margin:44px auto 0;width:100%;max-width:1180px}
-    .abi-scenes{position:relative;aspect-ratio:1740/866;overflow:hidden;border-radius:26px;border:1px solid rgba(11,15,20,.08);background:#f7f9fc;box-shadow:var(--shadow)}
-    .abi-scene{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;margin:0;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .75s ease,visibility .75s ease}
-    .abi-scene[data-visible="true"]{opacity:1;visibility:visible;pointer-events:auto}
-    .abi-scene img{display:block;width:100%;height:100%;object-fit:contain}
-    .abi-controls{display:flex;justify-content:center;align-items:center;gap:15px;padding:17px 0 0}
-    .abi-dot{appearance:none;width:12px;height:12px;border:0;border-radius:50%;background:#b4c4d0;cursor:pointer;padding:0;transition:transform .2s,background-color .2s}
-    .abi-dot[aria-current="true"]{background:#2F6BFF;transform:scale(1.16)}
-    .abi-play{appearance:none;border:1px solid rgba(11,15,20,.13);background:rgba(255,255,255,.85);color:#40566B;border-radius:999px;min-width:32px;height:32px;padding:4px 8px;font-size:13px;cursor:pointer;display:grid;place-items:center}
-    .abi-play:focus-visible,.abi-dot:focus-visible{outline:3px solid #2F6BFF;outline-offset:4px}
-    @media(prefers-reduced-motion:reduce){.abi-scene{transition:none}}
-
-    section{padding:78px 0}
-    .section-label{font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#64808e;margin-bottom:14px}
-    h2{font-size:clamp(38px,5vw,64px);line-height:1.02;letter-spacing:-.05em;margin:0 0 18px;max-width:980px}
-    .lead{font-size:20px;line-height:1.55;color:#5b6874;max-width:860px}
-
-    .pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:32px}
-    .card{
-      border-radius:var(--radius);padding:28px;background:rgba(255,255,255,.78);
-      border:1px solid var(--line);box-shadow:0 16px 50px rgba(22,35,48,.06)
-    }
-    .number{font-size:13px;font-weight:800;color:#80909b;letter-spacing:.08em}
-    .card h3{font-size:28px;letter-spacing:-.04em;margin:22px 0 10px}
-    .card p{font-size:16px;line-height:1.55;color:#5d6a76;margin:0}
-    .card.fast{background:linear-gradient(160deg,rgba(231,241,255,.9),rgba(255,255,255,.88))}
-    .card.better{background:linear-gradient(160deg,rgba(230,246,241,.9),rgba(255,255,255,.88))}
-    .card.cost-effective{background:linear-gradient(160deg,rgba(255,239,233,.92),rgba(255,255,255,.88))}
-
-    .suite-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:34px}
-    .suite-card{padding:26px;border-radius:24px;border:1px solid var(--line);background:#fff}
-    .suite-card b{display:block;font-size:19px;margin-bottom:7px;letter-spacing:-.02em}
-    .suite-card span{color:#62707c;line-height:1.45;font-size:15px}
-    .accent-bar{width:42px;height:4px;border-radius:4px;margin-bottom:18px;background:linear-gradient(90deg,var(--pacific),var(--eucalyptus))}
-
-    .pitch{
-      border-radius:36px;padding:48px;
-      background:linear-gradient(135deg,#0d1218 0%,#172533 54%,#173f43 100%);
-      color:#fff;box-shadow:0 24px 70px rgba(12,19,26,.20)
-    }
-    .pitch .section-label{color:#9ed9d0}
-    .pitch h2{max-width:1000px}
-    .pitch-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:30px}
-    .quote{padding:24px;border-radius:22px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.055)}
-    .quote small{font-weight:800;color:#9ed9d0;letter-spacing:.08em}
-    .quote p{font-size:17px;line-height:1.55;margin:10px 0 0;color:#edf4f5}
-    .final-line{
-      margin-top:18px;padding:22px;border-radius:22px;text-align:center;
-      background:linear-gradient(90deg,rgba(47,107,255,.28),rgba(119,183,165,.25),rgba(255,138,107,.20));
-      border:1px solid rgba(255,255,255,.12);font-weight:750;font-size:20px
-    }
-
-    .flow{margin-top:34px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-    .chip{padding:11px 15px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:14px;font-weight:700;color:#43505c}
-    .arrow{color:#94a0aa;font-size:18px}
-
-    footer{padding:46px 0 70px;color:#7b8791;font-size:13px}
-    .footer-inner{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:22px}
-
-    @media (max-width:800px){
-      .nav-links{display:none}
-      .hero{padding-top:64px}
-      .pillars,.suite-grid{grid-template-columns:1fr}
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f6f9fc">
+<meta name="description" content="ABI Intelligence applies mechanistic clinical AI, virtual patients, and integrated trial planning to the time and economic bottlenecks of drug development.">
+<title>ABI Intelligence | Optimize Before You Randomize</title>
+<style>
+:root{
+  --ink:#19354b;--deep:#0c263c;--blue:#367ec7;--azure:#e7f2ff;
+  --teal:#0d8c79;--sea:#dff5ef;--muted:#587080;--pale:#f6f9fc;
+  --white:#fff;--border:#dce7ed;--shadow:0 18px 55px rgba(17,47,72,.075);
+  --radius:22px;--max:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:linear-gradient(180deg,#f9fcff 0%,#f7faff 28%,#fff 70%);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",Inter,"Segoe UI",Arial,sans-serif;color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit}
+.wrap{width:min(var(--max),calc(100% - 44px));margin:0 auto}
+.skip-link{position:absolute;top:-80px;left:20px;z-index:100;padding:12px;background:white;color:var(--ink)}
+.skip-link:focus{top:8px}
+nav{position:sticky;top:0;z-index:20;border-bottom:1px solid rgba(29,61,83,.08);background:rgba(250,252,255,.92);backdrop-filter:blur(20px)}
+.nav-inner{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;align-items:center;gap:12px;min-width:fit-content;font-weight:800;letter-spacing:-.04em;font-size:19px}
+.logo{display:grid;place-items:center;width:39px;height:39px;border-radius:13px;background:linear-gradient(135deg,#2c82d2,#57b6c8 60%,#49a88e);color:white;font-weight:800;letter-spacing:-.07em;font-size:14px;box-shadow:0 8px 20px rgba(45,120,182,.2)}
+.nav-links{display:flex;align-items:center;gap:25px;color:#546e7e;font-size:13px;font-weight:650}
+.nav-links a:hover,.nav-links a:focus-visible{color:#1978bf}
+.nav-links a:last-child{color:#fff;background:#1d567a;padding:9px 17px;border-radius:999px}
+.nav-links a:last-child:hover{background:#166f91}
+section{scroll-margin-top:92px}
+.kicker{font-size:12px;text-transform:uppercase;font-weight:800;letter-spacing:.16em;color:var(--teal)}
+h1,h2,h3,h4,p{margin-top:0}
+h2{font-size:clamp(32px,4.5vw,53px);line-height:1.11;letter-spacing:-.055em;font-weight:760;margin:12px 0 18px}
+h3{letter-spacing:-.035em}
+.lead{font-size:clamp(17px,1.9vw,20px);color:var(--muted);line-height:1.62;max-width:820px}
+.hero{padding:92px 0 52px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;pointer-events:none;inset:-160px -8% auto -8%;height:580px;z-index:-1;background:radial-gradient(ellipse at 20% 0%,rgba(93,179,231,.17),transparent 50%),radial-gradient(ellipse at 84% 33%,rgba(73,186,146,.11),transparent 52%)}
+.hero-grid{display:grid;grid-template-columns:1.23fr .77fr;gap:50px;align-items:center}
+h1{font-size:clamp(43px,6vw,75px);line-height:1.035;font-weight:790;letter-spacing:-.07em;margin:22px 0 25px}
+.gradient{background:linear-gradient(105deg,#2a77bf 12%,#158d89 75%);background-clip:text;-webkit-background-clip:text;color:transparent}
+.hero p{max-width:660px;color:#556d7c;font-size:19px;line-height:1.63;margin-bottom:0}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:47px;padding:12px 21px;border-radius:999px;font-size:14px;font-weight:750;transition:transform .18s,background-color .18s}
+.btn:hover{transform:translateY(-2px)}
+.btn.primary{background:#1b587d;color:#fff;box-shadow:0 11px 24px rgba(20,75,115,.17)}
+.btn.ghost{border:1px solid #cadae4;background:rgba(255,255,255,.82);color:#31536b}
+.hero-graphic{padding:27px;background:rgba(255,255,255,.75);border:1px solid #dceaf1;border-radius:28px;box-shadow:var(--shadow)}
+.hero-graphic .eyebrow{font-size:12px;font-weight:750;letter-spacing:.08em;color:#567381;text-transform:uppercase;margin-bottom:15px}
+.pipe-step{position:relative;border-radius:15px;padding:16px 18px;background:#eef5fa;margin-bottom:18px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.pipe-step:not(:last-child)::after{content:"↓";color:#678fa5;position:absolute;left:50%;bottom:-22px;z-index:2;transform:translateX(-50%);font-size:18px}
+.pipe-step b{display:block;font-size:18px;letter-spacing:-.025em}
+.pipe-step span{display:block;font-size:13px;color:#557386}
+.pipe-step:nth-child(2){background:#e9f5f4;border:1px solid #bfe3d8}
+.pipe-step:nth-child(2) b{color:#077c70}
+.pipe-step:last-child{background:#15384e;color:#fff;margin-bottom:0}
+.pipe-step:last-child span{color:#cae0e6}
+.pipe-tag{font-size:11px!important;font-weight:700!important;border-radius:999px;background:rgba(255,255,255,.85);padding:5px 10px;min-width:max-content}
+.pipe-step:last-child .pipe-tag{background:rgba(255,255,255,.1);color:#d9f1ee}
+.momentum{padding:0 0 96px}
+.momentum-wrap{background:#fff;box-shadow:var(--shadow);border-radius:25px;border:1px solid var(--border);padding:23px 29px}
+.momentum-intro{font-size:14px;font-weight:750;margin-bottom:14px;color:#537082}
+.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.metric{padding:8px 20px;border-right:1px solid #e2eaf0}
+.metric:first-child{padding-left:0}.metric:last-child{border:0;padding-right:0}
+.metric strong{display:block;font-size:clamp(32px,4vw,43px);font-weight:780;line-height:1.1;letter-spacing:-.065em;color:#2b78b3;font-variant-numeric:tabular-nums}
+.metric span{display:block;color:#557080;font-size:14px;margin-top:5px}
+.note{color:#758895;font-size:12px;line-height:1.5;margin:12px 0 0}
+.bottleneck{padding:0 0 100px}
+.bottleneck-panel{background:linear-gradient(132deg,#0d2c43,#164458 70%,#13564f);color:#fff;border-radius:31px;padding:57px;position:relative;overflow:hidden}
+.bottleneck-panel::after{content:"";position:absolute;width:420px;height:420px;right:-100px;top:-220px;border-radius:50%;background:radial-gradient(circle,rgba(66,210,176,.20),transparent 68%);pointer-events:none}
+.bottleneck-panel .kicker{color:#83d8c8}
+.bottleneck-panel h2{max-width:850px}
+.bottleneck-panel .sub{font-size:18px;color:#c5dce5;max-width:790px;margin-bottom:36px}
+.friction-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.friction{border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.07);border-radius:21px;padding:24px}
+.friction .value{font-size:clamp(46px,6vw,70px);font-weight:750;letter-spacing:-.07em;line-height:1.1;color:#fff}
+.friction .unit{font-size:17px;font-weight:600;color:#acdccc}
+.friction .definition{max-width:365px;font-size:15px;line-height:1.6;color:#d6e8ee;margin:14px 0 0}
+.economic-line{display:flex;align-items:flex-start;gap:18px;margin-top:25px;padding-top:20px;border-top:1px solid rgba(255,255,255,.2)}
+.economic-line .money-icon{font-size:30px;font-weight:700;line-height:1;color:#8ddeb7}
+.economic-line p{margin:0;color:#e5f0f3;font-size:17px;line-height:1.65}
+.economic-line b{color:#fff}
+.decision{padding:0 0 108px}
+.section-head{max-width:900px;margin-bottom:30px}
+.decision-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.decision-card{background:#fff;border-radius:23px;padding:28px 25px;box-shadow:0 10px 40px rgba(25,62,84,.045);border:1px solid #e0e9ee}
+.decision-card .id{width:37px;height:37px;border-radius:13px;background:#eaf4fb;color:#377cb1;display:grid;place-items:center;font-size:15px;font-weight:800;margin-bottom:22px}
+.decision-card h3{font-size:23px;margin-bottom:8px}
+.decision-card p{color:#5a7281;font-size:16px;line-height:1.62;margin:0}
+.decision-footer{margin-top:22px;padding:23px 28px;border:1px solid #cee8e1;background:#e9f7f2;border-radius:19px;color:#166957;font-size:19px;font-weight:700;letter-spacing:-.025em}
+.showcase{padding:0 0 112px}
+.showcase-layout{display:grid;grid-template-columns:1fr;gap:22px}
+.abi-showcase{width:100%;margin:3px auto 0}
+.abi-scenes{position:relative;aspect-ratio:1740/866;overflow:hidden;border-radius:24px;border:1px solid #dce6ec;background:#f7faff;box-shadow:var(--shadow)}
+.abi-scene{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;margin:0;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .65s ease,visibility .65s ease}
+.abi-scene[data-visible="true"]{opacity:1;visibility:visible;pointer-events:auto}
+.abi-scene img{width:100%;height:100%;object-fit:contain;display:block}
+.abi-controls{display:flex;justify-content:center;align-items:center;gap:15px;padding:17px 0 0}
+.abi-dot{appearance:none;width:12px;height:12px;border:0;border-radius:50%;background:#b8c7d3;cursor:pointer;padding:0;transition:transform .2s,background-color .2s}
+.abi-dot[aria-current="true"]{background:#2f78b6;transform:scale(1.2)}
+.abi-play{appearance:none;border:1px solid #d6e1e7;background:#fff;color:#326381;border-radius:999px;min-width:35px;height:35px;padding:4px 9px;font-size:13px;cursor:pointer;display:grid;place-items:center}
+.abi-dot:focus-visible,.abi-play:focus-visible,.btn:focus-visible,a:focus-visible{outline:3px solid #56a5e4;outline-offset:3px}
+.showcase .note{text-align:center;margin-top:2px}
+.workflow{padding:0 0 104px}
+.workflow-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:36px}
+.stage{background:#fff;border:1px solid var(--border);border-radius:20px;padding:22px 20px 21px;position:relative;min-height:216px}
+.stage:not(:last-child)::after{content:"→";font-size:19px;font-weight:800;color:#2d90a3;position:absolute;right:-17px;top:43%;z-index:2;background:#f7fafc;border-radius:50%;width:24px;height:24px;text-align:center;line-height:23px}
+.stage .n{color:#137b83;font-size:12px;font-weight:800;margin-bottom:16px;letter-spacing:.1em}
+.stage h3{font-size:20px;line-height:1.23;margin:0 0 7px}
+.stage p{font-size:15px;color:#647b88;margin-bottom:0;line-height:1.55}
+.workflow-result{display:flex;align-items:center;gap:16px;margin-top:18px;color:#225b68;font-size:16px;font-weight:720;padding:19px 23px;background:linear-gradient(90deg,#e3f4f4,#f3f9fc);border-radius:15px}
+.workflow-result .tick{background:#067d72;color:#fff;border-radius:50%;width:29px;height:29px;min-width:29px;display:grid;place-items:center;font-size:18px}
+.platform{padding:0 0 100px}
+.platform-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.platform-card{padding:29px;background:#fff;border:1px solid #dfebef;border-radius:23px;box-shadow:0 10px 35px rgba(29,71,90,.035)}
+.platform-card .bar{width:45px;height:5px;border-radius:20px;background:linear-gradient(90deg,#2f83c6,#2eab96);margin-bottom:24px}
+.platform-card h3{font-size:23px;line-height:1.2;margin:0 0 12px}
+.platform-card p{color:#5c7481;font-size:15px;margin:0 0 18px;line-height:1.65}
+.platform-card ul{padding-left:19px;color:#385d71;font-size:14px;line-height:1.85;margin:0}
+.people{padding:0 0 105px}
+.people-panel{padding:34px 39px;border-radius:24px;background:#f1f7fa;border:1px solid #dce7ec}
+.people-panel h2{font-size:35px;max-width:750px}
+.people-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:27px}
+.person{border-radius:18px;background:#fff;border:1px solid #dce7ec;padding:23px}
+.person b{font-size:19px;display:block;letter-spacing:-.025em;margin-bottom:4px}
+.person .role{color:#147b82;font-size:13px;font-weight:750;display:block;margin-bottom:10px}
+.person p{color:#617682;font-size:14px;line-height:1.5;margin:0}
+.partner{padding:0 0 80px}
+.partner-box{background:linear-gradient(128deg,#15415e 0%,#176276 76%,#188070);color:#fff;border-radius:29px;padding:55px 56px}
+.partner-box .kicker{color:#a7ebda}
+.partner-box h2{max-width:800px}
+.partner-box p{font-size:17px;color:#dbf0f1;max-width:850px}
+.partner-pills{display:flex;flex-wrap:wrap;gap:10px;margin-top:27px}
+.partner-pills span{padding:10px 14px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.19);font-size:14px;font-weight:650}
+.partner-note{font-size:13px!important;margin-top:24px!important;color:#cbebea!important}
+footer{padding:0 0 46px;color:#728795;font-size:13px}
+.footer-inner{display:flex;justify-content:space-between;gap:20px;padding-top:25px;border-top:1px solid #dce8ef;flex-wrap:wrap}
+@media(max-width:970px){.nav-links{gap:13px;font-size:12px}.hero-grid{grid-template-columns:1fr;gap:30px}.hero-graphic{max-width:620px}.workflow-grid{grid-template-columns:repeat(2,1fr)}.stage:nth-child(2)::after{display:none}.platform-grid{grid-template-columns:1fr 1fr}.people-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:650px){.wrap{width:calc(100% - 32px)}.nav-inner{min-height:68px}.nav-links{display:none}.hero{padding:63px 0 42px}.hero p{font-size:17px}.momentum{padding-bottom:70px}.momentum-wrap{padding:24px 20px}.metrics{grid-template-columns:1fr;gap:18px}.metric,.metric:first-child,.metric:last-child{padding:0;border:0}.metric strong{font-size:39px}.bottleneck{padding-bottom:70px}.bottleneck-panel{padding:31px 23px}.friction-grid,.decision-grid,.platform-grid,.people-grid{grid-template-columns:1fr}.decision,.showcase,.workflow,.platform,.people{padding-bottom:74px}.economic-line{gap:12px}.workflow-grid{grid-template-columns:1fr}.stage{min-height:unset}.stage::after{display:none!important}.people-panel{padding:30px 21px}.partner-box{padding:34px 25px}.partner{padding-bottom:55px}.abi-scenes{aspect-ratio:1.9}.abi-scene img{object-fit:contain}h2{font-size:35px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.abi-scene{transition:none}.btn{transition:none}}
+</style>
 </head>
 <body>
-  <nav>
-    <div class="wrap nav-inner">
-      <div class="brand"><div class="mark">ABI</div><span>ABI Intelligence V28</span></div>
-      <div class="nav-links">
-        <a href="#bottleneck">The Bottleneck</a>
-        <a href="#decisions">Clinical AI</a>
-        <a href="#suite">The Stack</a>
+<a class="skip-link" href="#main">Skip to content</a>
+<nav aria-label="Main navigation">
+  <div class="wrap nav-inner">
+    <a class="brand" href="#top" aria-label="ABI Intelligence home"><span class="logo">ABI</span><span>ABI Intelligence</span></a>
+    <div class="nav-links">
+      <a href="#bottleneck">The bottleneck</a>
+      <a href="#choices">Clinical decisions</a>
+      <a href="#digital-patients">Virtual patients</a>
+      <a href="#platform">The platform</a>
+      <a href="#partner">Partner with us</a>
+    </div>
+  </div>
+</nav>
+<main id="main">
+  <section id="top" class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="kicker">Clinical AI for drug development</div>
+        <h1>Optimize Before You <span class="gradient">Randomize.</span></h1>
+        <p>AI has made finding drug candidates faster. But choosing the <strong>right dose, combination, patient population, and clinical trial</strong> remains slow, expensive, and consequential. ABI Intelligence applies predictive biology and virtual patients where those decisions are made.</p>
+        <div class="hero-actions"><a class="btn primary" href="#bottleneck">The bottleneck</a><a class="btn ghost" href="#choices">How ABI helps</a></div>
+      </div>
+      <div class="hero-graphic" aria-label="Clinical AI bridges discovery and randomized clinical trials">
+        <div class="eyebrow">Where the bottleneck moved</div>
+        <div class="pipe-step"><div><b>Discovery AI</b><span>More molecules and hypotheses</span></div><span class="pipe-tag">Faster</span></div>
+        <div class="pipe-step"><div><b>ABI Clinical AI</b><span>Compare development paths first</span></div><span class="pipe-tag">Decide</span></div>
+        <div class="pipe-step"><div><b>Randomized clinical trial</b><span>Commit patients, time and capital</span></div><span class="pipe-tag">High stakes</span></div>
       </div>
     </div>
-  </nav>
+  </section>
 
-  <main>
-    <section class="hero">
-      <div class="wrap">
-        <div class="eyebrow"><span class="dot"></span> Clinical AI for the rate-limiting step in drug development</div>
-        <h1><span class="gradient-text">Optimize Before You Randomize.</span><br>The AI boom accelerated Discovery AI. Clinical AI accelerates what comes next.</h1>
-        <p class="hero-sub">The AI boom has driven an explosion in <strong>Discovery AI</strong> — generating more targets, molecules, and hypotheses than ever. But randomized clinical trials remain <strong>slow, expensive, and consequential</strong>. <strong>ABI Intelligence V28 brings Clinical AI to this rate-limiting step</strong>, helping biopharma develop and test programs better, faster, and more cost-effectively before capital is committed to the RCT.</p>
-        <div class="hero-actions"><a class="btn primary" href="#suite">Explore the suite</a></div>
-
-        <div class="abi-showcase" id="abi-showcase" aria-label="Digital patients for virtual clinical trials">
-          <div class="abi-scenes">
-            <figure class="abi-scene" data-visible="true" aria-hidden="false">
-              <img src="assets/abi_digital_patients.webp" width="1740" height="866" alt="Digital patients for virtual clinical trials. Virtual patients — Digitized human cohorts. Digital copies — Clinical trials. Test new medicine in virtual patients." decoding="async" fetchpriority="high">
-            </figure>
-            <figure class="abi-scene" data-visible="false" aria-hidden="true">
-              <img src="assets/abi_virtual_cohorts.webp" width="1712" height="742" alt="1 Choose what to test. Virtual patients. Antibody. TKI. Combination. Sequence. Test new medicine in virtual patients." decoding="async" loading="eager">
-            </figure>
-          </div>
-          <div class="abi-controls" role="group" aria-label="Presentation controls">
-            <button class="abi-dot" type="button" data-scene="0" aria-label="Show digital patients" aria-current="true"></button>
-            <button class="abi-dot" type="button" data-scene="1" aria-label="Show four virtual cohorts" aria-current="false"></button>
-            <button class="abi-play" type="button" aria-label="Pause slideshow" aria-pressed="false">❚❚</button>
-          </div>
-        </div>
+  <section class="momentum" aria-label="Discovery AI investment and growth">
+    <div class="wrap momentum-wrap">
+      <div class="momentum-intro">Discovery AI expanded the pipeline. The clinical decision burden grew with it.</div>
+      <div class="metrics">
+        <div class="metric"><strong>150+</strong><span>AI drug-discovery startups</span></div>
+        <div class="metric"><strong>$13B+</strong><span>Capital raised by these startups</span></div>
+        <div class="metric"><strong>129</strong><span>AI-enabled drug assets entering human trials</span></div>
       </div>
-    </section>
-
-    <section id="bottleneck">
-      <div class="wrap">
-        <div class="section-label">The Bottleneck Has Moved Downstream</div>
-        <h2>Discovery AI creates more possibilities. Clinical AI helps decide which ones should become trials.</h2>
-        <p class="lead">The AI boom has expanded Discovery AI dramatically, widening the upstream funnel. But the randomized clinical trial remains the rate-limiting step where weak portfolio choices become most expensive. Clinical AI moves decision quality upstream — helping make development better, faster, and more cost-effective before the most costly experiment begins.</p>
-        <div class="pillars">
-          <div class="card fast"><div class="number">01 · DISCOVERY AI</div><h3>The AI boom expands the option set</h3><p>Discovery AI can generate more targets, molecules, combinations, and therapeutic hypotheses. The explosion in possibilities increases the need for better downstream decisions.</p></div>
-          <div class="card cost-effective"><div class="number">02 · RATE-LIMITING STEP</div><h3>Randomized clinical trials</h3><p>Trials consume years, capital, operational capacity, and patients. A poor indication, regimen, sequence, or design choice becomes painfully expensive here.</p></div>
-          <div class="card better"><div class="number">03 · ABI CLINICAL AI</div><h3>Accelerate the clinical path</h3><p>Clinical AI helps teams choose, predict, and design before the RCT — improving decisions, compressing timelines, and reducing avoidable development cost.</p></div>
-        </div>
-      </div>
-    </section>
-
-    <section id="decisions">
-      <div class="wrap">
-        <div class="section-label">Optimize Before You Randomize</div>
-        <h2>Turn development questions into testable virtual decisions before capital is committed.</h2>
-        <div class="pillars">
-          <div class="card better"><div class="number">1 · CHOOSE</div><h3>Choose what to advance</h3><p>Indication · combination · treatment sequence · dose and regimen.</p></div>
-          <div class="card fast"><div class="number">2 · PREDICT</div><h3>Predict the clinical trajectory</h3><p>Tumor volume and waterfall response · ORR · toxicity · PFS · OS · Kaplan-Meier curves · hazard ratios.</p></div>
-          <div class="card cost-effective"><div class="number">3 · DESIGN</div><h3>Design the smarter trial</h3><p>Biomarker strategy · trial statistics · enrollment and sites · duration · cost · protocol scenarios.</p></div>
-        </div>
-      </div>
-    </section>
-
-    <section id="why">
-      <div class="wrap">
-        <div class="section-label">Why Clinical AI</div>
-        <h2>Discovery AI expanded what we can find. Clinical AI accelerates what we can develop.</h2>
-        <p class="lead">ABI Intelligence V28 connects mechanistic biology, quantitative pharmacology, virtual patients, trial statistics, operations, safety, and evidence strategy so development teams can compare scenarios earlier — making clinical development better, faster, and more cost-effective while decisions are still reversible.</p>
-        <div class="pillars">
-          <div class="card better"><div class="number">01</div><h3>Better decisions</h3><p>Mechanistic, time-course modeling connects disease biology, exposure, treatment sequence, patient heterogeneity, efficacy, and toxicity to the actual development decision.</p></div>
-          <div class="card fast"><div class="number">02</div><h3>Faster iteration</h3><p>Test multiple indications, combinations, sequences, doses, and protocol scenarios virtually before locking the program into a long clinical experiment.</p></div>
-          <div class="card cost-effective"><div class="number">03</div><h3>Lower avoidable risk</h3><p>Move learning upstream, compare more scenarios earlier, and reduce the cost of discovering the wrong answer only after an expensive RCT.</p></div>
-        </div>
-      </div>
-    </section>
-
-    <section id="suite">
-      <div class="wrap">
-        <div class="section-label">One Integrated Clinical AI Stack</div>
-        <h2>Follow the asset from translational strategy through evidence generation and launch planning.</h2>
-        <div class="suite-grid">
-          <div class="suite-card"><div class="accent-bar"></div><b>PBPK &amp; Clinical Pharmacology</b><span>Human PK prediction · exposure-response · tissue distribution · dose and regimen selection · clinical pharmacology strategy.</span></div>
-          <div class="suite-card"><div class="accent-bar"></div><b>Mechanistic QSP</b><span>Time-course ODE/QSP models · pathway and disease biology · treatment combinations · sequence and regimen permutations · biomarker-linked response.</span></div>
-          <div class="suite-card"><div class="accent-bar"></div><b>Experimental Medicine / Predictive Biology</b><span>Virtual tumor microenvironment · mechanistic disease models · biomarker hypotheses · treatment-response dynamics · preclinical-to-clinical translation.</span></div>
-          <div class="suite-card"><div class="accent-bar"></div><b>Clinical Development &amp; In-Silico Trials</b><span>Virtual patient cohorts · trial scenarios · tumor trajectories · waterfall plots · ORR · toxicity · PFS/OS/KM · hazard ratios · protocol design and statistics.</span></div>
-          <div class="suite-card"><div class="accent-bar"></div><b>Clinical Operations</b><span>Eligibility · enrollment and site assumptions · feasibility · duration · cost · execution planning.</span></div>
-          <div class="suite-card"><div class="accent-bar"></div><b>Safety / Pharmacovigilance</b><span>Toxicity prediction · integrated safety profile · SAE support · benefit-risk reasoning.</span></div>
-          <div class="suite-card"><div class="accent-bar"></div><b>Medical Affairs / Epidemiology</b><span>Evidence strategy · epidemiology · competitive context · scientific and medical strategy · lifecycle planning.</span></div>
-        </div>
-        <div class="flow" aria-label="development flow">
-          <span class="chip">PBPK</span><span class="arrow">→</span>
-          <span class="chip">QSP</span><span class="arrow">→</span>
-          <span class="chip">Experimental Medicine / Virtual TME</span><span class="arrow">→</span>
-          <span class="chip">Clinical Development / In-Silico Trials</span><span class="arrow">→</span>
-          <span class="chip">ClinOps</span><span class="arrow">→</span>
-          <span class="chip">Safety / PV</span><span class="arrow">→</span>
-          <span class="chip">Medical Affairs / Epidemiology</span>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <footer>
-    <div class="wrap footer-inner">
-      <div>© 2026 ABI Intelligence V28. Confidential platform overview.</div>
-      <div>Optimize Before You Randomize · Clinical AI for Drug Development</div>
+      <p class="note">Illustrative figures from the ABI November 2026 Demo Day presentation. The 129-asset count is through March 1, 2026.</p>
     </div>
-  </footer>
+  </section>
 
-  <script>
-    (() => {
-      const root = document.getElementById('abi-showcase');
-      if (!root) return;
-      const scenes = [...root.querySelectorAll('.abi-scene')];
-      const dots = [...root.querySelectorAll('.abi-dot')];
-      const button = root.querySelector('.abi-play');
-      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      let current = 0, paused = reduceMotion, timer = null;
-      function show(index) {
-        current = (index + scenes.length) % scenes.length;
-        scenes.forEach((scene, i) => {
-          const visible = i === current;
-          scene.dataset.visible = String(visible);
-          scene.setAttribute('aria-hidden', String(!visible));
-        });
-        dots.forEach((dot, i) => dot.setAttribute('aria-current', String(i === current)));
-      }
-      function play() {
-        if (timer) window.clearInterval(timer);
-        timer = !paused && !document.hidden ? window.setInterval(() => show(current + 1), 7000) : null;
-        button.textContent = paused ? '▶' : '❚❚';
-        button.setAttribute('aria-pressed', String(paused));
-        button.setAttribute('aria-label', paused ? 'Play slideshow' : 'Pause slideshow');
-      }
-      dots.forEach(dot => dot.addEventListener('click', () => { show(Number(dot.dataset.scene)); play(); }));
-      button.addEventListener('click', () => { paused = !paused; play(); });
-      document.addEventListener('visibilitychange', play);
-      show(0);
-      play();
-    })();
-  </script>
+  <section id="bottleneck" class="bottleneck">
+    <div class="wrap">
+      <div class="bottleneck-panel">
+        <div class="kicker">The time and economic bottleneck</div>
+        <h2>Clinical development is where the stakes compound.</h2>
+        <p class="sub">Every clinical path commits years of effort and scarce trial resources. A weak choice in dose, regimen, population, or design becomes especially costly after a trial begins.</p>
+        <div class="friction-grid">
+          <div class="friction"><div class="value">7.9%</div><div class="unit">Historical likelihood of approval</div><p class="definition">Share of Phase I programs that ultimately reached FDA approval, as presented in the Demo Day deck.</p></div>
+          <div class="friction"><div class="value">10.5 <span class="unit">years</span></div><div class="unit">From Phase I to approval</div><p class="definition">Historical duration among programs that succeeded—not the duration of every Phase I program.</p></div>
+        </div>
+        <div class="economic-line"><span class="money-icon" aria-hidden="true">$</span><p><b>The economic problem is more than trial cost.</b> It is the opportunity cost of choosing the wrong experiment: budgets, sites, patients, and portfolio runway tied to decisions that could have been tested earlier.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="choices" class="decision">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="kicker">One drug. Three possible clinical paths.</div>
+        <h2>Which option deserves the trial?</h2>
+        <p class="lead">The same asset may support different plausible development strategies. ABI lets teams evaluate the assumptions behind those strategies before choosing what to test in people.</p>
+      </div>
+      <div class="decision-grid">
+        <article class="decision-card"><div class="id">01</div><h3>Different dose</h3><p>Compare exposure, response, and tolerability to inform regimen selection.</p></article>
+        <article class="decision-card"><div class="id">02</div><h3>Drug combination</h3><p>Examine additive or potentially synergistic effects and treatment sequence.</p></article>
+        <article class="decision-card"><div class="id">03</div><h3>Different patient group</h3><p>Test biomarker enrichment and patient heterogeneity hypotheses.</p></article>
+      </div>
+      <div class="decision-footer">Don't run three trials just to decide which one to design. Test the assumptions first.</div>
+    </div>
+  </section>
+
+  <section id="digital-patients" class="showcase">
+    <div class="wrap showcase-layout">
+      <div class="section-head">
+        <div class="kicker">Digital patients for virtual clinical trials</div>
+        <h2>Explore treatment options in virtual cohorts.</h2>
+        <p class="lead">ABI models drug exposure and disease biology across varied virtual patients. Teams can compare regimens and patient groups to guide the final human trial design.</p>
+      </div>
+      <div class="abi-showcase" id="abi-showcase" aria-label="Digital patients and four treatment choices">
+        <div class="abi-scenes">
+          <figure class="abi-scene" data-visible="true" aria-hidden="false"><img src="assets/abi_digital_patients.webp?v=20261211-2" width="1606" height="820" alt="Digital patients for virtual clinical trials: two matrix-style digital human copies, with the text Virtual patients, Digitized human cohorts, Digital copies, Clinical trials, and Test new medicine in virtual patients." decoding="async" fetchpriority="high"></figure>
+          <figure class="abi-scene" data-visible="false" aria-hidden="true"><img src="assets/abi_virtual_cohorts.webp?v=20261211-2" width="1732" height="752" alt="Choose what to test: virtual patients assigned to four virtual treatment groups, Antibody, TKI, Combination and Sequence." decoding="async" loading="eager"></figure>
+        </div>
+        <div class="abi-controls" role="group" aria-label="Visual showcase controls">
+          <button class="abi-dot" type="button" data-scene="0" aria-label="Show digital patients illustration" aria-current="true"></button>
+          <button class="abi-dot" type="button" data-scene="1" aria-label="Show four virtual treatment choices" aria-current="false"></button>
+          <button class="abi-play" type="button" aria-label="Pause slideshow" aria-pressed="false">❚❚</button>
+        </div>
+      </div>
+      <p class="note">Illustrative workflow graphics from the ABI Demo Day presentation. Virtual experiments support clinical decisions; they do not replace prospective clinical evidence.</p>
+    </div>
+  </section>
+
+  <section id="workflow" class="workflow">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="kicker">From biology to trial planning</div>
+        <h2>One connected clinical intelligence workflow.</h2>
+        <p class="lead">Carry mechanistic evidence into a plan that considers clinical performance, statistics, execution, and cost together.</p>
+      </div>
+      <div class="workflow-grid" aria-label="ABI workflow from exposure to trial planning">
+        <article class="stage"><div class="n">01 / PK</div><h3>Drug exposure</h3><p>PBPK modeling, tissue distribution and dose hypotheses.</p></article>
+        <article class="stage"><div class="n">02 / BIOLOGY</div><h3>Tumor biology</h3><p>Disease pathways, histology and tumor microenvironment.</p></article>
+        <article class="stage"><div class="n">03 / SIMULATION</div><h3>Virtual trials</h3><p>Virtual cohorts, regimens, efficacy and toxicity scenarios.</p></article>
+        <article class="stage"><div class="n">04 / DECISION</div><h3>Plan the trial</h3><p>Statistics, operations, safety and cost projections.</p></article>
+      </div>
+      <div class="workflow-result"><span class="tick" aria-hidden="true">✓</span><span>Biology + statistics + operating costs inform the same clinical plan.</span></div>
+    </div>
+  </section>
+
+  <section id="platform" class="platform">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="kicker">ABI Intelligence platform</div>
+        <h2>Seven clinical AI capabilities. A continuous decision layer.</h2>
+        <p class="lead">Specialized models and clinical-development tools work across the asset lifecycle rather than stopping at candidate discovery.</p>
+      </div>
+      <div class="platform-grid">
+        <article class="platform-card"><div class="bar"></div><h3>Predictive biology</h3><p>Model what a therapy does and how biology varies across patients.</p><ul><li>PBPK &amp; clinical pharmacology</li><li>Mechanistic QSP</li><li>Experimental medicine / predictive biology</li></ul></article>
+        <article class="platform-card"><div class="bar"></div><h3>Clinical development</h3><p>Compare virtual strategies and connect them to trial execution.</p><ul><li>Clinical development &amp; in-silico trials</li><li>Clinical operations</li></ul></article>
+        <article class="platform-card"><div class="bar"></div><h3>Evidence &amp; lifecycle</h3><p>Bring safety, clinical evidence, and downstream medical strategy into the decision.</p><ul><li>Safety / pharmacovigilance</li><li>Medical affairs / epidemiology</li></ul></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="people" id="people">
+    <div class="wrap people-panel">
+      <div class="kicker">Clinical, partnering and financial experience</div>
+      <h2>Built around real development decisions.</h2>
+      <div class="people-grid">
+        <article class="person"><b>Jason Tsai, MD, MS</b><span class="role">Founder · Clinical AI</span><p>Clinical trialist; 41 clinical trials, 10 INDs and 3 positive Phase III programs. Stanford bioengineering background.</p></article>
+        <article class="person"><b>Phil Huang, MBA</b><span class="role">Diagnostics · Partnering</span><p>Commercialization and business development, with Stanford chemical engineering background.</p></article>
+        <article class="person"><b>Wilson Tsai, MS</b><span class="role">Portfolio risk · Treasury</span><p>Markets, portfolios and treasury; Stanford industrial engineering background.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="partner" class="partner">
+    <div class="wrap partner-box">
+      <div class="kicker">Pilot and research collaboration conversations</div>
+      <h2>Have an asset and an upcoming clinical decision?</h2>
+      <p>ABI is exploring biotech and device pilots and academic collaborations to evaluate clinical AI use cases. The goal: validate the workflow on real development questions before the next high-cost experiment.</p>
+      <div class="partner-pills"><span>Biotech &amp; device pilots</span><span>Research collaborations</span><span>Joint venture discussions</span></div>
+      <p class="partner-note">The November 2026 Demo Day deck describes a $4M target raise or JV formation to validate the platform and launch pilots.</p>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap footer-inner"><span>© 2026 Advanced BioInsights LLC · ABI Intelligence</span><span>Optimize Before You Randomize · Clinical AI for Drug Development</span></div></footer>
+<script>
+(() => {
+  const root=document.getElementById('abi-showcase'); if(!root)return;
+  const scenes=[...root.querySelectorAll('.abi-scene')],dots=[...root.querySelectorAll('.abi-dot')],button=root.querySelector('.abi-play');
+  let index=0, paused=window.matchMedia('(prefers-reduced-motion: reduce)').matches,timer=null;
+  function show(n){index=(n+scenes.length)%scenes.length;scenes.forEach((s,i)=>{const current=i===index;s.dataset.visible=String(current);s.setAttribute('aria-hidden',String(!current))});dots.forEach((dot,i)=>dot.setAttribute('aria-current',String(i===index)))}
+  function play(){if(timer)clearInterval(timer);timer=!paused&&!document.hidden?setInterval(()=>show(index+1),7000):null;button.textContent=paused?'▶':'❚❚';button.setAttribute('aria-pressed',String(paused));button.setAttribute('aria-label',paused?'Play slideshow':'Pause slideshow')}
+  dots.forEach(dot=>dot.addEventListener('click',()=>{show(Number(dot.dataset.scene));play()}));
+  button.addEventListener('click',()=>{paused=!paused;play()});document.addEventListener('visibilitychange',play);
+  show(0);play();
+})();
+</script>
 </body>
 </html>
