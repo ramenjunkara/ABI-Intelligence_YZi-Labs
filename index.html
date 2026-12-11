@@ -502,6 +502,20 @@ body{
 .partner-pills a:hover{background:rgba(255,255,255,.23);border-color:rgba(255,255,255,.68);transform:translateY(-2px);box-shadow:0 8px 20px rgba(22,22,58,.13)}
 .partner-pills a:focus-visible{outline:3px solid #fff;outline-offset:4px}
 @media(prefers-reduced-motion:reduce){.partner-pills a{transition:none}}
+
+/* Keep the duration unit large, white, and readable on the dark bottleneck card. */
+.friction .value:has(.years-label){white-space:nowrap;letter-spacing:-.065em}
+.friction .value .years-label{
+  display:inline-block;
+  margin-left:.16em;
+  font-size:clamp(25px,2.8vw,34px);
+  font-weight:750;
+  letter-spacing:-.02em;
+  line-height:1;
+  color:#fff;
+  opacity:1;
+  vertical-align:baseline;
+}
 </style>
 </head>
 <body>
@@ -556,7 +570,7 @@ body{
         <p class="sub">Every clinical path commits years of effort and scarce trial resources. A weak choice in dose, regimen, population, or design becomes especially costly after a trial begins.</p>
         <div class="friction-grid">
           <div class="friction"><div class="value">7.9%</div><div class="unit">Historical likelihood of approval</div><p class="definition">Share of Phase I programs that ultimately reached FDA approval, as presented in the Demo Day deck.</p></div>
-          <div class="friction"><div class="value">10.5 <span class="unit">years</span></div><div class="unit">From Phase I to approval</div><p class="definition">Historical duration among programs that succeeded—not the duration of every Phase I program.</p></div>
+          <div class="friction"><div class="value">10.5 <span class="years-label">years</span></div><div class="unit">From Phase I to approval</div><p class="definition">Historical duration among programs that succeeded—not the duration of every Phase I program.</p></div>
         </div>
         <div class="economic-line"><span class="money-icon" aria-hidden="true">$</span><p><b>The economic problem is more than trial cost.</b> It is the opportunity cost of choosing the wrong experiment: budgets, sites, patients, and portfolio runway tied to decisions that could have been tested earlier.</p></div>
       </div>
