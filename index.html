@@ -516,6 +516,39 @@ body{
   opacity:1;
   vertical-align:baseline;
 }
+
+/* Human leadership and live AI specialist council */
+.people-panel h2{max-width:970px}
+.people-intro{max-width:960px;margin:0 0 26px;font-size:17px}
+.team-subhead{display:flex;align-items:center;flex-wrap:wrap;gap:13px;margin-top:25px}
+.team-tag{display:inline-flex;align-items:center;border-radius:999px;padding:8px 13px;font-size:12px;line-height:1.2;font-weight:800;letter-spacing:.045em}
+.human-tag{color:#235ba8;background:#e6f2ff;border:1px solid #d0e4ff}
+.ai-tag{color:#7351b7;background:#f0e8ff;border:1px solid #e4d5fb}
+.team-subnote{font-size:13px;color:#686875}
+.people-grid{margin-top:15px}
+.council-shell{margin-top:30px;padding:27px;border-radius:24px;background:linear-gradient(125deg,#fff 0%,#f7f4ff 54%,#f1fbff 100%);border:1px solid #e7e4f4}
+.council-head{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:23px}
+.council-head h3{font-size:clamp(24px,3vw,32px);margin:11px 0 9px;line-height:1.15;color:#252333}
+.council-head p{max-width:710px;font-size:15px;line-height:1.62;color:#62636f;margin:0}
+.council-metrics{display:grid;grid-template-columns:repeat(3,90px);gap:6px}
+.council-metrics div{padding:14px 8px;border:1px solid #e5e3f0;background:#fff;border-radius:15px;text-align:center}
+.council-metrics strong{display:block;color:#745dd9;font-size:33px;line-height:1;font-weight:770}
+.council-metrics span{display:block;font-size:11px;color:#6d6b7c;margin-top:6px;line-height:1.3}
+.council-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:23px}
+.council-group{border:1px solid #e6e5ef;background:#fff;border-radius:19px;padding:20px;min-width:0;box-shadow:0 8px 20px rgba(64,57,100,.035)}
+.council-icon{width:36px;height:36px;display:grid;place-items:center;font-size:12px;font-weight:800;border-radius:11px;margin-bottom:14px}
+.biology-icon{background:#e4f6f1;color:#168c74}
+.clinical-icon{background:#e6f0ff;color:#2672ca}
+.advisory-icon{background:#f1e9ff;color:#8761bf}
+.council-group h4{font-size:18px;letter-spacing:-.025em;line-height:1.22;margin:0 0 13px;color:#2c2b37}
+.council-group p{font-size:13px;color:#666674;line-height:1.43;margin:0 0 9px}
+.council-group p b{color:#343442;font-weight:700}
+.council-status{display:inline-flex;margin-top:11px;padding:6px 9px;border-radius:8px;font-weight:700;font-size:11px;color:#158470;background:#eaf8f2}
+.advisory-status{color:#8160b9;background:#f1ebff}
+.council-foot{margin-top:17px;padding:16px 18px;background:#f0f6ff;border:1px solid #e0eafa;border-radius:14px;font-size:13px;color:#4f5d77;line-height:1.62}
+.council-foot b{color:#313b60}
+@media(max-width:1020px){.council-head{grid-template-columns:1fr}.council-metrics{grid-template-columns:repeat(3,minmax(0,1fr));max-width:460px}.council-grid{grid-template-columns:1fr 1fr}.council-group:last-child{grid-column:1/-1}}
+@media(max-width:650px){.council-shell{padding:18px}.council-grid{grid-template-columns:1fr}.council-group:last-child{grid-column:auto}.council-metrics{max-width:none}.council-metrics div{padding:12px 5px}.council-metrics strong{font-size:28px}.people-intro{font-size:16px}}
 </style>
 </head>
 <body>
@@ -649,12 +682,57 @@ body{
 
   <section class="people" id="people">
     <div class="wrap people-panel">
-      <div class="kicker">Clinical, partnering and financial experience</div>
-      <h2>Built around real development decisions.</h2>
+      <div class="kicker">Clinical, Partnering &amp; Financial Experience</div>
+      <h2>One team. Human judgment and 11 specialist AI agents.</h2>
+      <p class="lead people-intro">ABI combines experienced human leaders with a multidisciplinary virtual council. Together, the team supports portfolio strategy, PBPK, experimental medicine, clinical development and operations, biostatistics, pharmacovigilance, and medical affairs—bringing diverse perspectives to complex decisions.</p>
+      <div class="team-subhead"><span class="team-tag human-tag">Human leadership</span><span class="team-subnote">Accountable oversight, scientific judgment, partnerships and capital allocation</span></div>
       <div class="people-grid">
         <article class="person"><b>Jason Tsai, MD, MS</b><span class="role">Founder · Clinical AI</span><p>Clinical trialist; 41 clinical trials, 10 INDs and 3 positive Phase III programs. Stanford bioengineering background.</p></article>
         <article class="person"><b>Phil Huang, MBA</b><span class="role">Diagnostics · Partnering</span><p>Commercialization and business development, with Stanford chemical engineering background.</p></article>
-        <article class="person"><b>Wilson Tsai, MS</b><span class="role">Portfolio risk · Treasury</span><p>Markets, portfolios and treasury; Stanford industrial engineering background.</p></article>
+        <article class="person"><b>Wilson Tsai, MS</b><span class="role">Portfolio Risk · Treasury</span><p>Markets, portfolios and treasury; Stanford industrial engineering background.</p></article>
+      </div>
+      <div class="council-shell" aria-label="ABI virtual specialist council">
+        <div class="council-head">
+          <div>
+            <span class="team-tag ai-tag">AI specialist council</span>
+            <h3>11 specialist seats. One live meeting room.</h3>
+            <p>The specialist agents can participate in moderated live discussions, surface competing hypotheses and dissent, and contribute evidence to consensus-building. Human leaders chair the room and retain final decision authority.</p>
+          </div>
+          <div class="council-metrics" aria-label="Council composition">
+            <div><strong>11</strong><span>Specialist seats</span></div>
+            <div><strong>9</strong><span>Voting agents</span></div>
+            <div><strong>2</strong><span>Advisory agents</span></div>
+          </div>
+        </div>
+        <div class="council-grid">
+          <article class="council-group">
+            <div class="council-icon biology-icon" aria-hidden="true">01</div>
+            <h4>Translational &amp; Disease Biology</h4>
+            <p><b>Oncology</b> · Tumor dynamics, regimens, TME</p>
+            <p><b>CNS</b> · Neurodegeneration, network health</p>
+            <p><b>Cardiovascular</b> · MACE, hemodynamics</p>
+            <p><b>Psychiatry</b> · MADRS, psychotropic response</p>
+            <p><b>Inflammation</b> · Cytokines, autoimmunity</p>
+            <p><b>Metabolic</b> · Glycemic and lipid control</p>
+            <span class="council-status">6 voting seats</span>
+          </article>
+          <article class="council-group">
+            <div class="council-icon clinical-icon" aria-hidden="true">02</div>
+            <h4>Clinical Strategy &amp; Evidence</h4>
+            <p><b>Clinical Development &amp; Ops</b> · Trial design and Schoenfeld powering</p>
+            <p><b>Medical Affairs</b> · Epidemiology, prevalence and label strategy</p>
+            <p><b>Business Development</b> · Partners, pipeline and competitive intelligence</p>
+            <span class="council-status">3 voting seats</span>
+          </article>
+          <article class="council-group">
+            <div class="council-icon advisory-icon" aria-hidden="true">03</div>
+            <h4>Mechanistic Advisory</h4>
+            <p><b>PBPK</b> · Exposure, distribution and dosing</p>
+            <p><b>Virtual Cells &amp; Biophysics</b> · Cell-level mechanisms and Fc engagement</p>
+            <span class="council-status advisory-status">2 advisory seats · Non-voting</span>
+          </article>
+        </div>
+        <div class="council-foot"><b>Integrated oversight:</b> The human–AI team connects quantitative pharmacology, experimental biology, clinical trial statistics and operations, safety/pharmacovigilance, medical affairs and business strategy. The council provides structured decision support—not autonomous clinical or investment decisions.</div>
       </div>
     </div>
   </section>
